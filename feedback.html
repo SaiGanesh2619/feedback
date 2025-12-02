@@ -1,0 +1,44 @@
+<html>
+<head>
+<title> FEEDBACK FORM </title>
+</head>
+<body>
+<form id="feedform">
+<h2> Feedback / Contact Form </h2>
+<label>Name : </label>
+<input type="text" id="nm" placeholder="Deepthi"><br>
+<label>Email : </label>
+<input type="email" id="em" placeholder="dee@gmail.com"><br>
+<label>Message : </label>
+<textarea id="msg" placeholder="Write your feedback..." rows="4"></textarea><br><br>
+<button onclick="sendFeedback()">Submit</button>
+</form>
+<script>
+function sendFeedback(){
+let name = document.getElementById("nm").value;
+let email = document.getElementById("em").value;
+let message = document.getElementById("msg").value;
+if(name=="" || email=="" || message==""){
+alert("Fill all fields!");
+return false;
+}
+if(!email.includes("@") || !email.includes(".")){
+alert("Invalid email");
+return false;
+}
+if(message.length < 5){
+alert("Message too short");
+return false;
+}
+alert("Feedback submitted successfully");
+}
+
+</script>
+<style>
+body{
+text-align:center;
+background-color:#f6f6f6;
+}
+</style>
+</body>
+</html>
